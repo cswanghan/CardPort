@@ -1,0 +1,9 @@
+{
+  "name":"cardport",
+  "version":"0.1.0",
+  "private":true,
+  "license":"MIT",
+  "engines":{"node":">=20"},
+  "scripts":{"build":"node scripts/build.js","test":"node scripts/build.js --check && node --test test/*.test.js"},
+  "devDependencies":{"jsdom":"26.1.0"}
+}

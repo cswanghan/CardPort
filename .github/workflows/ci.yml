@@ -1,0 +1,23 @@
+name: vCard
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Verify the exported VCF using Apple Contacts
+        run: |
+          rc=0
+          node cli.js examples/contacts.vcf "$RUNNER_TEMP/cards" || rc=$?
+          test "$rc" -eq 1
+          swift test/AppleImport.swift "$RUNNER_TEMP/cards/contacts.vcf"

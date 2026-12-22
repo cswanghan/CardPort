@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>CardPort · vCard</title>
+<style>*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#123f38;--muted:#526960;--line:#dae2da;--paper:#f4f6ef}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+.wrap{max-width:916px;padding:0 32px;margin:auto}
+header{border-bottom:1px solid var(--line)}
+.bar,.brand,.intro,.controls,.toggle,.toolbar,.actions,.pager,footer,.filters{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.bar{height:76px}.brand{font-size:24px;letter-spacing:-1px;font-weight:750;gap:10px}
+button,input,select{color:inherit;font:inherit;font-size:15px;padding:11px 17px;border:1px solid var(--line);background:#fff;border-radius:10px;min-height:44px}
+button{cursor:pointer;font-weight:620}button:hover{filter:brightness(.94)}button:disabled{opacity:.45;cursor:auto}
+:focus-visible{outline:3px solid #30887d;outline-offset:3px}
+.link{background:transparent;border:none;color:#13695a;padding:6px 8px;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.intro{margin:38px 0 25px;gap:8px}.intro>div{max-width:550px}.art{width:33%;flex-shrink:0}
+h1{font-size:clamp(30px,4.7vw,46px);letter-spacing:-1.5px;font-weight:740;line-height:1.17;margin:14px 0}
+p{margin:0;color:var(--muted)}.eyebrow{font:700 12px ui-monospace,monospace;letter-spacing:1.5px;color:#326754}
+.panel{border:1px solid #d6ded7;box-shadow:0 8px 30px #1a3e3110;background:#fff;border-radius:24px;padding:28px 32px}
+fieldset{border:0;margin:0;padding:0}legend{margin-bottom:10px;font-size:14px;font-weight:620}
+.seg{display:inline-flex;gap:5px;background:#eff3ee;padding:4px;border-radius:13px}
+.seg button{background:transparent;border-color:transparent;font-size:14px;padding:8px 17px}
+.seg button[aria-pressed=true]{background:#fff;border:1px solid var(--line);box-shadow:0 1px 3px #0001}
+.toggle{cursor:pointer;gap:8px;font-size:14px;margin-top:27px}input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--ink)}
+.drop{background:#f6faf5;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;border:1.5px dashed #92ad9c;border-radius:17px;padding:35px 12px;margin:25px 0 11px}
+.drop svg{margin-bottom:8px}.drop.over{background:#e4f9ce}.drop strong{font-size:19px}
+small,footer,.demo,.advice,.pager{color:var(--muted);font-size:14px}
+.primary{background:var(--ink);color:white;border:0;padding:13px 27px}
+.drop .primary{margin-top:15px}.demo{text-align:center}.toolbar{margin:22px 0 8px;overflow-wrap:anywhere}.toolbar .link{flex-shrink:0}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 21px}
+#stats div{padding:14px 16px;border-radius:14px;background:#eaf6df;font-size:14px}
+#stats div:nth-child(2){background:#fff2dc}#stats div:last-child{background:#f2eee9}
+#stats b{display:block;font-size:26px}#query{min-width:0;flex:1}
+ul{padding:0;margin:12px 0;list-style:none}li{border-bottom:1px solid var(--line);padding:13px 0;overflow-wrap:anywhere}
+li p{font-size:14px}li small{color:#7e480a}li.bad small,#error{color:#972b23}
+.pager{justify-content:center}.pager button{text-decoration:none;font-size:19px}
+.advice{margin:10px 0 20px}.actions{justify-content:flex-start;flex-wrap:wrap}
+footer{padding:22px 6px 35px;font-size:13px}footer span:last-child{white-space:nowrap}
+@media(max-width:650px){
+.wrap{padding:0 18px}.bar{height:62px}.brand{font-size:20px}.intro{margin:29px 0 21px}.intro p{font-size:15px}.art{display:none}
+.panel{padding:21px 16px}.controls,footer{align-items:flex-start;flex-direction:column;gap:8px}
+.toggle{margin:0}.drop{margin-top:11px;padding:25px 9px}.seg button{padding:7px 11px}
+.filters{gap:6px}.filters>*{padding:10px 8px;font-size:16px}#filter{max-width:47%}
+#stats{gap:6px}#stats div{padding:10px;font-size:12px}#stats b{font-size:22px}.actions button{width:100%}
+footer{padding:18px 0}.demo{font-size:13px} .demo button{padding:5px}
+}
+</style>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#123f38"/><path fill="#cdf6a0" d="M9 9h15v5H9zM9 18h22v5H9zM9 27h10v5H9z"/><circle cx="29" cy="11.5" r="3" fill="#ffb994"/></svg>CardPort</div><button id="lang" class="link">English</button></div></header>
+<main class="wrap">
+<section class="intro"><div><div class="eyebrow">VCF &nbsp; / &nbsp; iOS &nbsp; + &nbsp; Android</div>
+<h1 data-k="title"></h1><p data-k="explain"></p></div>
+<svg class="art" aria-hidden="true" viewBox="0 0 330 198">
+<ellipse cx="172" cy="171" rx="126" ry="11" fill="#d9e1d6"/>
+<g transform="rotate(10 176 108)"><rect x="91" y="34" width="198" height="124" rx="14" fill="#faa77b" stroke="#123f38" stroke-width="2"/><rect x="240" y="19" width="44" height="32" rx="11" fill="#faa77b"/><path d="M235 34h5V25q0-6 7-6h30q7 0 7 7v14" stroke="#123f38" fill="none" stroke-width="2"/></g>
+<g transform="rotate(-7 155 104)"><rect x="44" y="43" width="208" height="125" rx="15" fill="#cdf6a0" stroke="#123f38" stroke-width="2.5"/><rect x="61" y="31" width="58" height="23" rx="10" fill="#cdf6a0"/><path d="M61 43v-3q0-9 9-9h40q9 0 9 9v3" stroke="#123f38" stroke-width="2.5" fill="none"/><circle cx="101" cy="104" r="35" fill="#123f38"/><circle cx="101" cy="96" r="11.5" fill="#fffef6"/><path d="M80 124q20-32 42 0q-21 19-42 0" fill="#fffef6"/><path stroke="#123f38" stroke-width="7" stroke-linecap="round" d="M158 91h62m-62 17h40m-40 17h52"/></g>
+<circle cx="253" cy="149" r="31" fill="#123f38"/><path d="m239 149 9 9 18-19" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></section>
+<div class="panel">
+<div class="controls"><fieldset><legend data-k="dest"></legend><div class="seg"><button id="icloud" aria-pressed="true">iPhone / iCloud</button><button id="android" aria-pressed="false">Android</button></div></fieldset>
+<label class="toggle"><input type="checkbox" id="photos" checked> <span data-k="photos"></span></label></div>
+<div id="empty">
+<div class="drop" id="drop"><svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21V4m-7 7 7-7 7 7M4 18v6q0 4 4 4h16q4 0 4-4v-6"/></svg>
+<strong data-k="drop"></strong><small data-k="limit"></small>
+<button id="pick" class="primary" data-k="choose"></button><input hidden id="file" type="file" accept=".vcf,.vcard,text/vcard,text/x-vcard">
+</div>
+<div class="demo"><span data-k="noFile"></span> <button class="link" id="sample" data-k="sample"></button></div></div>
+<div id="review" hidden>
+<div class="toolbar"><strong id="filename"></strong><button id="reset" class="link" data-k="reset"></button></div>
+<div id="stats" aria-live="polite"></div>
+<div class="filters"><input id="query" type="search" autocomplete="off"><select id="filter"></select></div>
+<ul id="rows"></ul>
+<div class="pager"><button id="prev" class="link">←</button><span id="page"></span><button id="next" class="link">→</button></div>
+<p class="advice" data-k="review"></p>
+<div class="actions"><button class="primary" id="save"></button><button id="report" data-k="report"></button></div>
+</div>
+<p id="error" role="alert" hidden></p>
+</div>
+<footer><span data-k="local"></span><span>CardPort · v0.1.0</span></footer>
+</main>
+<script>/* CardPort • offline vCard 2.1 / 3.0 migration. No network or contacts API. */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.CardPort = factory();
+})(globalThis, function () {
+  "use strict";
+  const encoder = new TextEncoder();
+  const size = s => encoder.encode(s).length;
+  const LIMIT = 24 * 1024 * 1024;
+  const plain = new Set(["FN","TITLE","ROLE","NOTE","EMAIL","TEL","NICKNAME","X-ABLABEL",
+    "X-PHONETIC-FIRST-NAME","X-PHONETIC-MIDDLE-NAME","X-PHONETIC-LAST-NAME","X-ABRELATEDNAMES",
+    "UID","CATEGORIES","ORG","N","ADR","LABEL","BDAY","URL"]);
+  const labeled = new Set(["TEL","ADR","EMAIL","URL","LABEL","X-ABRELATEDNAMES"]);
+  const fail = code => { throw new Error(code); };
+  const text = (s, charset, qp) => {
+    if (qp) {
+      if (/=(?![a-f0-9]{2})/i.test(s)) fail("encoding");
+      s = s.replace(/=([a-f0-9]{2})/gi, (_, h) => String.fromCharCode(parseInt(h,16)));
+    }
+    const bytes = Uint8Array.from(s, c => c.charCodeAt(0));
+    let output;
+    try {
+      output = new TextDecoder(charset || "utf-8", { fatal: true }).decode(bytes);
+    } catch { fail("encoding"); }
+    if (/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(output)) fail("encoding");
+    return output.replace(/\r\n?/g, "\n");
+  };
+
+  // Accept arbitrary physical folds (even inside a UTF-8 character) before decoding.
+  function records(bytes) {
+    if (bytes.length > LIMIT) fail("tooLarge");
+    let raw = "";
+    for (let i = 0; i < bytes.length; i += 8192)
+      raw += String.fromCharCode(...bytes.subarray(i, i+8192));
+    const blocks = [];
+    let card = null, line = "", stray = false;
+    function flush() {
+      if (card && line) card.push(line);
+      line = "";
+    }
+    function end(code) {
+      flush();
+      blocks.push({ lines: card || [], code });
+      card = null;
+      if (blocks.length > 25000) fail("tooMany");
+    }
+    for (let part of raw.replace(/^\xef\xbb\xbf/, "").split(/\r\n|\r|\n/)) {
+      if (/^BEGIN:VCARD\s*$/i.test(part)) {
+        if (card) end("incomplete");
+        if (stray) { end("outside"); stray=false; }
+        card = [];
+      } else if (/^END:VCARD\s*$/i.test(part)) {
+        end(card ? null : "outside");
+      } else if (card) {
+        if (line.endsWith("=") && /;ENCODING=QUOTED-PRINTABLE[;:]/i.test(line.slice(0,1024))) {
+          line = line.slice(0,-1) + part.replace(/^[ \t]/,"");
+        } else if (line && /^[ \t]/.test(part)) {
+          line += part.slice(1);
+        } else if (line && /^[A-Za-z0-9+/]+=*$/.test(part) &&
+                   /;ENCODING=(?:B|BASE64)[;:]/i.test(line.slice(0,1024))) {
+          line += part;
+        } else { flush(); line = part; }
+      } else if (part.trim()) stray=true;
+    }
+    if (card) end("incomplete");
+    if (stray) end("outside");
+    if (!blocks.length) fail("empty");
+    return blocks;
+  }
+
+  function parts(value, sep) {
+    const parts = [""];
+    for (let i=0; i<value.length; i++) {
+      if (value[i] === sep) parts.push("");
+      else {
+        const escaped = value[i] === "\\" && i+1 < value.length;
+        parts[parts.length-1] += value[i];
+        if (escaped) parts[parts.length-1] += value[++i];
+      }
+    }
+    return parts;
+  }
+  function unescape(s) {
+    return s.replace(/\\([nN,;\\:])/g, (_, x) => /[nN]/.test(x) ? "\n" : x);
+  }
+  function escape(s) {
+    return s.replace(/[\\;,]/g, "\\$&").replace(/\n/g,"\\n");
+  }
+  function fold(line) {
+    let out = "", w=0;
+    for (const cp of line) {
+      const n = cp.codePointAt(0);
+      const len = n < 128 ? 1 : n < 2048 ? 2 : n < 65536 ? 3 : 4;
+      if (w + len > 75) { out += "\r\n "; w=1; }
+      out += cp; w += len;
+    }
+    return out;
+  }
+  function field(line) {
+    const pieces=[];
+    let colon=-1, quoted=false, last=0;
+    for (let i=0; i<line.length && i<=1024; i++) {
+      if (line[i]==='"') quoted=!quoted;
+      if (quoted) continue;
+      if (line[i]===";" || line[i]===":") {
+        pieces.push(line.slice(last,i));
+        last=i+1;
+        if(line[i]===":") {colon=i;break;}
+      }
+    }
+    if (colon < 1) fail("syntax");
+    const [prop,...params]=pieces;
+    const m=/^(?:([\w-]+)\.)?([a-z0-9-]+)$/i.exec(prop);
+    if (!m) fail("syntax");
+    const name=m[2].toUpperCase();
+    let encoding="", charset="", types=[];
+    for (let param of params) {
+      const equal=param.indexOf("=");
+      const k=equal<0?"TYPE":param.slice(0,equal).toUpperCase();
+      const v=param.slice(equal+1).replace(/^"|"$/g,"").toUpperCase();
+      if (k==="ENCODING") encoding=v;
+      if (k==="CHARSET") charset=v;
+      if (k==="TYPE") types.push(...v.split(","));
+    }
+    return {name, group:m[1] ? m[1]+"." : "", encoding, charset, types, value:line.slice(colon+1)};
+  }
+
+  function convertCard(block, number, options) {
+    let name="", family, version="", photoSize=0;
+    const items=[], phones=[], emails=[], flags=new Set(), skipped=new Set();
+    const row={number, name, phones, emails, flags:[], skipped:[], vcf:"", version:"", bytes:0, matches:[]};
+    try {
+      if (block.code) fail(block.code);
+      const fields=block.lines.map(field);
+      const versions=fields.filter(f=>f.name==="VERSION");
+      if (versions.length!==1) fail("version");
+      version=versions[0].value.trim();
+      if (!["2.1","3.0"].includes(version)) fail("version");
+      row.version=version;
+      for (const f of fields) {
+        const {group,types,encoding,charset,value}=f;
+        const key=f.name;
+        if (key==="VERSION") continue;
+        if (key==="PHOTO") {
+          if (!options.photos) { flags.add("omittedPhoto"); continue; }
+          if (!["B","BASE64"].includes(encoding)) { flags.add("externalPhoto"); continue; }
+          const b64=value.replace(/[ \t]/g,"");
+          if (!/^[a-z0-9+/]+={0,2}$/i.test(b64) || b64.length%4) fail("photo");
+          const fmt = b64.startsWith("/9j/")?"JPEG":b64.startsWith("iVBORw0KGgo")?"PNG":
+            b64.startsWith("R0lGOD")?"GIF":b64.startsWith("Qk")?"BMP":"";
+          if (!fmt || b64.length<16) fail("photo");
+          photoSize += b64.length/4*3-(b64.endsWith("==")?2:b64.endsWith("=")?1:0);
+          if (options.target==="icloud" && photoSize>224*1024) fail("photoLimit");
+          items.push(group+"PHOTO;ENCODING=b;TYPE="+fmt+":"+b64);
+          continue;
+        }
+        if (!plain.has(key)) {
+          if (!["REV","PRODID"].includes(key)) { skipped.add(key); flags.add("skipped"); }
+          continue;
+        }
+        const qp = encoding==="QUOTED-PRINTABLE";
+        if (encoding && !qp && !["8BIT","7BIT"].includes(encoding)) fail("encoding");
+        const delimiter = ["N","ADR","ORG"].includes(key) ? ";" :
+          ["NICKNAME","CATEGORIES"].includes(key) ? "," : "";
+        const values = (delimiter ? parts(value,delimiter) : [value]).map(raw=>{
+          const decoded=text(raw,charset,qp);
+          return qp && version==="2.1" ? decoded : unescape(decoded);
+        });
+        if (!values.some(u=>u.trim())) continue;
+        const v=values[0];
+        if (key==="FN") {
+          if (name && name!==v) fail("ambiguous");
+          name=v; continue;
+        }
+        if (key==="N") {
+          if (family || values.length>5) fail("ambiguous");
+          family=values; continue;
+        }
+        if (key==="ADR") {
+          if (values.length>7) fail("syntax");
+          while (values.length<7) values.push("");
+        }
+        let val=values.map(escape).join(delimiter);
+        if (key==="TEL") { phones.push(v); }
+        if (key==="EMAIL") { emails.push(v); }
+        if (key==="URL") {
+          if (!/^https?:\/\/[^\s]+$/i.test(v)) { flags.add("skipped"); skipped.add(key); continue; }
+          val=v;
+        }
+        if (key==="BDAY") {
+          const birth=/^(\d{4})-?(\d\d)-?(\d\d)$/.exec(v);
+          if (!birth) { flags.add("skipped"); skipped.add(key); continue; }
+          val=birth.slice(1).join("-");
+          const instant = new Date(val+"T00:00:00Z");
+          if (Number.isNaN(instant.valueOf()) || instant.toISOString().slice(0,10)!==val) {
+            flags.add("skipped"); skipped.add(key); continue;
+          }
+        }
+        const valid=types.filter(t=>/^[a-z0-9-]+$/i.test(t)).map(t=>t==="MOBILE"?"CELL":t);
+        if (valid.length!==types.length) flags.add("label");
+        if (group && key==="X-ABLABEL" && options.target==="android") flags.add("label");
+        const params=valid.length && labeled.has(key)?";TYPE="+[...new Set(valid)].join(","):"";
+        items.push(group+key+params+":"+val);
+      }
+      if (!name) {
+        if (family) {
+          const [last,first,middle,prefix,suffix]=family;
+          name=(/[\u3400-\u9fff]/u.test(last||"") ?
+            [last,first,middle].filter(Boolean).join("") :
+            [prefix,first,middle,last,suffix].filter(Boolean).join(" ")).trim();
+        }
+        name=name||phones[0]||emails[0]||"";
+        flags.add("generated");
+      }
+      if (!name) fail("noName");
+      row.name=name;
+      if (!family) { family=[name]; flags.add("generated"); }
+      while (family.length<5) family.push("");
+      const lines=["BEGIN:VCARD","VERSION:3.0","FN:"+escape(name),"N:"+family.map(escape).join(";"),...items,"END:VCARD"];
+      const output=lines.map(fold).join("\r\n")+"\r\n";
+      row.bytes=size(output);
+      if (options.target==="icloud" && row.bytes>256*1024) fail("cardLimit");
+      row.vcf=output;
+    } catch (err) {
+      row.failure=err.message;
+    }
+    row.flags=[...flags];row.skipped=[...skipped];
+    return row;
+  }
+
+  function analyze(input, {target="icloud",photos=true}={}) {
+    if (!["icloud","android"].includes(target)) fail("target");
+    const bytes=typeof input==="string"?encoder.encode(input):new Uint8Array(input);
+    const rows=records(bytes).map((r,i)=>convertCard(r,i+1,{target,photos}));
+    const seen=new Map();
+    for (const row of rows) {
+      if (row.failure) continue;
+      const keys=new Set([
+        ...row.phones.map(s=>s.replace(/[()\s.-]/g,"")).filter(s=>/^\+?\d{6,}$/.test(s)).map(s=>"p:"+s),
+        ...row.emails.map(s=>s.toLowerCase().trim()).filter(s=>s.includes("@")).map(s=>"e:"+s)
+      ]);
+      for (const k of keys) {
+        const other=seen.get(k);
+        if (!other) { seen.set(k,row); continue; }
+        if (!row.matches.includes(other.number)) row.matches.push(other.number);
+        // Avoid a quadratic report when thousands of cards share a switchboard.
+        if (other.matches.length<6 && !other.matches.includes(row.number)) other.matches.push(row.number);
+      }
+    }
+    return rows;
+  }
+  function report(rows) {
+    return rows.map(r=>({number:r.number,version:r.version,bytes:r.bytes,flags:r.flags,
+      matches:r.matches,skipped:r.skipped,failure:r.failure||null}));
+  }
+  return {analyze,report,LIMIT};
+});
+</script>
+<script>const demoInput = "BEGIN:VCARD\nVERSION:2.1\nN;CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:=E6=9E=97;=E6=99=93=E9=9B=A8;;;\nFN;CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:=E6=9E=97=E6=99=93=E9=9B=A8\nTEL;CELL;VOICE:+1 202 555 0142\nEMAIL;HOME:lin@example.org\nEND:VCARD\nBEGIN:VCARD\nVERSION:3.0\nN:Rivera;Leo;;;\nFN:Leo Rivera\nitem1.TEL;TYPE=WORK:+1 202 555 0166\nitem1.X-ABLabel:Studio\nORG:Sample Studio\nEND:VCARD\nBEGIN:VCARD\nVERSION:2.1\nN:Park;Jin;;;\nTEL;WORK:+1 (202) 555-0166\nEMAIL:jin@example.org\nEND:VCARD\nBEGIN:VCARD\nVERSION:3.0\nN:林;一;;;\nFN:林一\nTEL;TYPE=CELL:+1 202 555 0111\nX-ANDROID-CUSTOM:example\nEND:VCARD\nBEGIN:VCARD\nVERSION:3.0\nN:Brooks;Mara;;;\nFN:Mara Brooks\nEMAIL;TYPE=WORK:mara@example.org\nEND:VCARD\nBEGIN:VCARD\nVERSION:4.0\nFN:Unsupported sample\nEND:VCARD\n";</script>
+<script>(() => {
+  "use strict";
+  const copy = {
+    title:["把通讯录带到新手机","Take your contacts with you"],
+    explain:["修复旧版 vCard 的中文编码，找出可能重复的号码。在导入 iPhone 或安卓前，先检查每位联系人。","Repair legacy text encoding and flag shared numbers before importing contacts on iPhone or Android."],
+    dest:["导入到","Import into"], photos:["保留内嵌头像","Keep embedded photos"],
+    drop:["将通讯录文件拖到这里","Drop your contact file here"], choose:["选择 VCF 文件","Choose a VCF file"],
+    limit:["vCard 2.1 或 3.0 · 最大 24 MiB","vCard 2.1 or 3.0 · Up to 24 MiB"],
+    noFile:["没有文件？","No file handy?"], sample:["用 6 条示例试试","Try six sample cards"],
+    reset:["清空并重选","Clear & restart"], search:["姓名、号码、邮箱","Search contacts"],
+    all:["全部联系人","All contacts"], good:["可导出","Ready"], shared:["共用信息","Shared details"], bad:["已隔离","On hold"],
+    warning:["有提醒","Warnings"], review:["共用号码或邮箱的联系人会分别保留。隔离项不会写入新文件，请保留原件。","Cards with shared numbers or email stay separate. Cards on hold are excluded from the VCF. Keep the original."],
+    save:["导出 {n} 位联系人","Export {n} contacts"], report:["下载检查报告","Download report"],
+    local:["文件仅在本机处理，不上传、不保存到网站。","Your contacts stay on this device. No upload or web storage."],
+    empty:["未找到联系人","No contacts found"], tooLarge:["文件超过 24 MiB","File exceeds 24 MiB"], tooMany:["条目超过 25,000 个","More than 25,000 blocks"],
+    encoding:["文字编码无法可靠解码","Unsupported or invalid encoding"], syntax:["字段格式有误","Invalid field syntax"],
+    incomplete:["缺少结束标记","Missing end marker"], outside:["名片外有未识别内容","Content outside a card"], version:["仅支持 vCard 2.1 和 3.0","Expected vCard 2.1 or 3.0"],
+    noName:["缺少可用姓名和联系方式","No usable name, phone or email"], ambiguous:["姓名字段冲突","Conflicting names"],
+    generated:["已补全姓名字段","Filled in a name field"], skipped:["已跳过字段","Skipped fields"],
+    label:["自定义标签可能不兼容","Custom label may be lost"],
+    photo:["不支持的头像，请尝试取消保留","Unsupported photo. Try excluding photos."],
+    omittedPhoto:["已按设置移除头像","Photo omitted by request"], externalPhoto:["未加载外部头像","External photo omitted"],
+    photoLimit:["头像大于 224 KiB，请尝试取消保留","Photo over 224 KiB. Try excluding photos."],
+    cardLimit:["名片大于 256 KiB，请尝试取消保留头像","Card over 256 KiB. Try excluding photos."],
+    problem:["无法读取文件，请检查原件","Cannot read the file. Check the original."],
+    one:["请一次选择一个文件","Choose one file at a time"], unnamed:["待核查条目","Review this entry"],
+    prev:["上一页","Previous page"],next:["下一页","Next page"], related:["共用号码或邮箱，另见","Shared details with"]
+  };
+  const el=id=>document.getElementById(id);
+  const node=(tag,str)=>Object.assign(document.createElement(tag),{textContent:str});
+  let lang=navigator.language.startsWith("zh")?0:1;
+  const t=k=>(copy[k]||copy.problem)[lang];
+  let input=null,rows=[],target="icloud",page=0,seq=0;
+  function localize(){
+    document.documentElement.lang=lang?"en":"zh-Hans";
+    el("lang").textContent=lang?"简体中文":"English";
+    document.querySelectorAll("[data-k]").forEach(n=>n.textContent=t(n.dataset.k));
+    el("query").placeholder=t("search");
+    el("query").setAttribute("aria-label",t("search"));
+    for (const k of ["prev","next"]) el(k).setAttribute("aria-label",t(k));
+    const choice=el("filter").value;
+    el("filter").replaceChildren(...["all","good","shared","warning","bad"].map(k=>new Option(t(k),k)));
+    el("filter").value=choice||"all";
+    el("filter").setAttribute("aria-label",t("all"));
+    refresh();
+  }
+  function refresh(){
+    for (const dest of ["android","icloud"]) el(dest).setAttribute("aria-pressed",String(dest===target));
+    el("error").hidden=true;
+    rows=[];
+    if(input) {
+      try { rows=CardPort.analyze(input,{target,photos:el("photos").checked}); }
+      catch(error) { problem(error.message); }
+    }
+    el("empty").hidden=!!rows.length;el("review").hidden=!rows.length;
+    if (rows.length) render();
+  }
+  function problem(code){
+    el("error").textContent=t(code);el("error").hidden=false;
+  }
+  function render(){
+    const good=rows.filter(r=>!r.failure).length;
+    const shared=rows.filter(r=>r.matches.length).length;
+    const totals={good, shared, bad:rows.length-good};
+    el("stats").replaceChildren(...Object.entries(totals).map(([k,v])=>{
+      const a=node("div",t(k));a.prepend(node("b",v));return a;
+    }));
+    const q=el("query").value.trim().toLowerCase(),filter=el("filter").value;
+    const list=rows.filter(r=>({all:true,good:!r.failure,bad:r.failure,shared:r.matches.length,warning:r.flags.length}[filter]) &&
+      [r.name,...r.phones,...r.emails].some(x=>x.toLowerCase().includes(q)));
+    const pages=Math.max(1,Math.ceil(list.length/15));
+    page=Math.max(0,Math.min(page,pages-1));
+    const items=list.slice(page*15,page*15+15).map(r=>{
+      const a=document.createElement("li");
+      a.append(node("strong","#"+r.number+"  "+(r.name||t("unnamed"))));
+      a.append(node("p",[...r.phones,...r.emails].join(" · ")));
+      const notes=r.flags.map(t);
+      if (r.skipped.length) notes.push(r.skipped.join(", "));
+      if (r.matches.length) notes.push(t("related")+" #"+r.matches.join(", #"));
+      if (r.failure){a.className="bad";notes.unshift(t("bad")+" · "+t(r.failure));}
+      if(notes.length)a.append(node("small",notes.join(" · ")));
+      return a;
+    });
+    el("rows").replaceChildren(...(items.length?items:[node("li",t("empty"))]));
+    el("page").textContent=(page+1)+" / "+pages;
+    el("prev").disabled=page===0; el("next").disabled=page>=pages-1;
+    el("save").disabled=!good;
+    el("save").textContent=t("save").replace("{n}",good);
+  }
+  function start(data,name){
+    seq++; input=data; page=0;
+    el("query").value="";el("filter").value="all";el("file").value="";
+    el("filename").textContent=name;
+    refresh();
+  }
+  async function load(files){
+    const id=++seq;
+    if (files.length!==1) return problem("one");
+    const f=files[0];
+    if(f.size>CardPort.LIMIT) return problem("tooLarge");
+    try{const data=await f.arrayBuffer();if(id===seq) start(data,f.name);}
+    catch{if(id===seq)problem("problem");}
+  }
+  function download(content,name,mime){
+    const url=URL.createObjectURL(new Blob([content],{type:mime})),a=document.createElement("a");
+    a.download=name;a.href=url;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }
+  for(const dest of ["android","icloud"]) el(dest).onclick=()=>{target=dest;refresh();};
+  el("photos").onchange=refresh;
+  el("lang").onclick=()=>{lang=1-lang;localize();};
+  el("pick").onclick=()=>el("file").click();
+  el("file").onchange=e=>load(e.target.files);
+  el("drop").ondragover=e=>{e.preventDefault();el("drop").classList.add("over");};
+  el("drop").ondragleave=()=>el("drop").classList.remove("over");
+  el("drop").ondrop=e=>{e.preventDefault();el("drop").classList.remove("over");load(e.dataTransfer.files);};
+  el("sample").onclick=()=>start(demoInput,"contacts.vcf");
+  el("reset").onclick=()=>{start(null,"");el("rows").replaceChildren();el("pick").focus();};
+  el("query").oninput=el("filter").onchange=()=>{page=0;render();};
+  el("prev").onclick=()=>{page--;render();};el("next").onclick=()=>{page++;render();};
+  el("save").onclick=()=>download(rows.map(r=>r.vcf).join(""),"CardPort-"+target+".vcf","text/vcard;charset=utf-8");
+  el("report").onclick=()=>download(JSON.stringify(CardPort.report(rows),null,2),"CardPort-report.json","application/json");
+  localize();
+})();
+</script>
+</body></html>

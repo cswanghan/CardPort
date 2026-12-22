@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>CardPort · vCard</title>
+<style>/* STYLES */</style>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#123f38"/><path fill="#cdf6a0" d="M9 9h15v5H9zM9 18h22v5H9zM9 27h10v5H9z"/><circle cx="29" cy="11.5" r="3" fill="#ffb994"/></svg>CardPort</div><button id="lang" class="link">English</button></div></header>
+<main class="wrap">
+<section class="intro"><div><div class="eyebrow">VCF &nbsp; / &nbsp; iOS &nbsp; + &nbsp; Android</div>
+<h1 data-k="title"></h1><p data-k="explain"></p></div>
+<svg class="art" aria-hidden="true" viewBox="0 0 330 198">
+<ellipse cx="172" cy="171" rx="126" ry="11" fill="#d9e1d6"/>
+<g transform="rotate(10 176 108)"><rect x="91" y="34" width="198" height="124" rx="14" fill="#faa77b" stroke="#123f38" stroke-width="2"/><rect x="240" y="19" width="44" height="32" rx="11" fill="#faa77b"/><path d="M235 34h5V25q0-6 7-6h30q7 0 7 7v14" stroke="#123f38" fill="none" stroke-width="2"/></g>
+<g transform="rotate(-7 155 104)"><rect x="44" y="43" width="208" height="125" rx="15" fill="#cdf6a0" stroke="#123f38" stroke-width="2.5"/><rect x="61" y="31" width="58" height="23" rx="10" fill="#cdf6a0"/><path d="M61 43v-3q0-9 9-9h40q9 0 9 9v3" stroke="#123f38" stroke-width="2.5" fill="none"/><circle cx="101" cy="104" r="35" fill="#123f38"/><circle cx="101" cy="96" r="11.5" fill="#fffef6"/><path d="M80 124q20-32 42 0q-21 19-42 0" fill="#fffef6"/><path stroke="#123f38" stroke-width="7" stroke-linecap="round" d="M158 91h62m-62 17h40m-40 17h52"/></g>
+<circle cx="253" cy="149" r="31" fill="#123f38"/><path d="m239 149 9 9 18-19" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></section>
+<div class="panel">
+<div class="controls"><fieldset><legend data-k="dest"></legend><div class="seg"><button id="icloud" aria-pressed="true">iPhone / iCloud</button><button id="android" aria-pressed="false">Android</button></div></fieldset>
+<label class="toggle"><input type="checkbox" id="photos" checked> <span data-k="photos"></span></label></div>
+<div id="empty">
+<div class="drop" id="drop"><svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21V4m-7 7 7-7 7 7M4 18v6q0 4 4 4h16q4 0 4-4v-6"/></svg>
+<strong data-k="drop"></strong><small data-k="limit"></small>
+<button id="pick" class="primary" data-k="choose"></button><input hidden id="file" type="file" accept=".vcf,.vcard,text/vcard,text/x-vcard">
+</div>
+<div class="demo"><span data-k="noFile"></span> <button class="link" id="sample" data-k="sample"></button></div></div>
+<div id="review" hidden>
+<div class="toolbar"><strong id="filename"></strong><button id="reset" class="link" data-k="reset"></button></div>
+<div id="stats" aria-live="polite"></div>
+<div class="filters"><input id="query" type="search" autocomplete="off"><select id="filter"></select></div>
+<ul id="rows"></ul>
+<div class="pager"><button id="prev" class="link">←</button><span id="page"></span><button id="next" class="link">→</button></div>
+<p class="advice" data-k="review"></p>
+<div class="actions"><button class="primary" id="save"></button><button id="report" data-k="report"></button></div>
+</div>
+<p id="error" role="alert" hidden></p>
+</div>
+<footer><span data-k="local"></span><span>CardPort · v0.1.0</span></footer>
+</main>
+<script>/* CORE */</script>
+<script>const demoInput = /* EXAMPLE */;</script>
+<script>/* UI */</script>
+</body></html>

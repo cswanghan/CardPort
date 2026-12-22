@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" stroke-linejoin="round" stroke-linecap="round">
+<title>CardPort · A cleaner address book for your next phone</title>
+<rect x="0" y="0" width="1200" height="320" rx="0" fill="#edf3e6" stroke="none" stroke-width="0"/>
+<g transform="rotate(14 945 157) translate(42 -21)">
+<rect x="801" y="86" width="276" height="161" rx="19" fill="#ffac7d" stroke="#113f39" stroke-width="4"/>
+<rect x="827" y="67" width="73" height="26" rx="10" fill="#ffac7d" stroke="#113f39" stroke-width="4"/>
+<rect x="821" y="86" width="82" height="9" rx="1" fill="#ffac7d" stroke="none" stroke-width="0"/>
+<circle cx="881" cy="163" r="44" fill="#113f39" stroke="none" stroke-width="0"/>
+<circle cx="881" cy="151" r="14" fill="#fffdf6" stroke="none" stroke-width="0"/>
+<path d="M854 186q26 -45 54 0q-24 23 -54 0Z" fill="#fffdf6" stroke="none" stroke-width="0"/>
+<path d="M951 142h90" fill="none" stroke="#113f39" stroke-width="9"/>
+<path d="M951 165h61" fill="none" stroke="#113f39" stroke-width="9"/>
+<path d="M951 188h76" fill="none" stroke="#113f39" stroke-width="9"/>
+</g>
+<g transform="rotate(-10 942 158) translate(-24 4)">
+<rect x="801" y="86" width="276" height="161" rx="19" fill="#c4f5a1" stroke="#113f39" stroke-width="4"/>
+<rect x="827" y="67" width="73" height="26" rx="10" fill="#c4f5a1" stroke="#113f39" stroke-width="4"/>
+<rect x="821" y="86" width="82" height="9" rx="1" fill="#c4f5a1" stroke="none" stroke-width="0"/>
+<circle cx="881" cy="163" r="44" fill="#113f39" stroke="none" stroke-width="0"/>
+<circle cx="881" cy="151" r="14" fill="#fffdf6" stroke="none" stroke-width="0"/>
+<path d="M854 186q26 -45 54 0q-24 23 -54 0Z" fill="#fffdf6" stroke="none" stroke-width="0"/>
+<path d="M951 142h90" fill="none" stroke="#113f39" stroke-width="9"/>
+<path d="M951 165h61" fill="none" stroke="#113f39" stroke-width="9"/>
+<path d="M951 188h76" fill="none" stroke="#113f39" stroke-width="9"/>
+</g>
+<circle cx="1065" cy="224" r="44" fill="#113f39" stroke="none" stroke-width="0"/>
+<path d="M1047 224l12 12 24 -26" fill="none" stroke="#fffdf6" stroke-width="8"/>
+<text x="68" y="82" fill="#256659" font-size="17.5" font-family="ui-monospace,monospace" font-weight="650" letter-spacing="2.5">ANDROID   /   iPHONE   /   vCARD</text>
+<text x="63" y="181" fill="#113f39" font-size="88" font-family="system-ui,Segoe UI,Arial,sans-serif" font-weight="740" letter-spacing="-3.6">CardPort</text>
+<text x="68" y="241" fill="#113f39" font-size="27" font-family="system-ui,Segoe UI,Arial,sans-serif" font-weight="460" letter-spacing="-0.3">A cleaner address book for your next phone</text>
+</svg>

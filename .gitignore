@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+.env*
+*.vcf
+*.vcard
+!examples/contacts.vcf
+report.json
+CardPort-report*.json
+/Converted/
+/out/
+/cards/
+*.log
